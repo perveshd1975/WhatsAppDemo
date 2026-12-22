@@ -1,0 +1,71 @@
+@if (templates(); as all) {
+  @if (template(); as chosen) {
+    <form (submit)="submit($event)">
+      @if (conversationId() === undefined) {
+        <label>
+          Phone number with country code
+          <input
+            type="tel"
+            autocomplete="off"
+            placeholder="+91 98765 43210"
+            required
+            [value]="phone()"
+            (input)="phone.set($any($event.target).value)"
+          />
+        </label>
+      }
+      <label>
+        Template
+        <select (change)="choose(all[$any($event.target).selectedIndex])">
+          @for (item of all; track item.name + item.language) {
+            <option [selected]="item === chosen" [disabled]="!!item.unsupportedReason">
+              {{ item.name }} ({{ item.language }}){{
+                item.unsupportedReason ? ': not supported here' : ''
+              }}
+            </option>
+          }
+        </select>
+      </label>
+      @for (name of chosen.headerParameters; track name) {
+        <label>
+          Header value {{ name }}
+          <input
+            required
+            [value]="headerValues()[name] ?? ''"
+            (input)="setValue(headerValues, name, $any($event.target).value)"
+          />
+        </label>
+      }
+      @for (name of chosen.bodyParameters; track name) {
+        <label>
+          Value {{ name }}
+          <input
+            required
+            [value]="bodyValues()[name] ?? ''"
+            (input)="setValue(bodyValues, name, $any($event.target).value)"
+          />
+        </label>
+      }
+      <div>
+        <p class="caption">Preview</p>
+        <p class="preview">{{ preview() }}</p>
+      </div>
+      <button class="primary" [disabled]="busy()">
+        {{ busy() ? 'Sending…' : 'Send template' }}
+      </button>
+    </form>
+  } @else {
+    <p class="muted">
+      There is no approved utility template this app can send. Create one in WhatsApp Manager, wait
+      for approval, then reload the list.
+    </p>
+    <button (click)="load()">Reload templates</button>
+  }
+} @else if (error()) {
+  <button (click)="load()">Try again</button>
+} @else {
+  <p class="muted">Loading your templates…</p>
+}
+@if (error(); as text) {
+  <p class="error" role="alert">{{ text }}</p>
+}

@@ -1,0 +1,146 @@
+:host {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  height: 100dvh;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+h1 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.error {
+  margin: 0 16px 12px;
+}
+
+nav {
+  overflow-y: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  font-weight: 400;
+  text-align: left;
+}
+
+.row:hover {
+  background: var(--ground);
+}
+
+.row[aria-current] {
+  background: var(--accent-soft);
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+time,
+.last {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.last {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unread .last {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.count {
+  justify-self: end;
+  min-width: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.empty {
+  padding: 12px 16px;
+}
+
+main {
+  min-width: 0;
+  min-height: 0;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.compose {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  max-width: 560px;
+  height: 100%;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+.compose app-template-form {
+  margin-top: 8px;
+}
+
+.back {
+  display: none;
+  justify-self: start;
+}
+
+@media (max-width: 760px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .covered {
+    display: none;
+  }
+
+  .compose {
+    padding: 16px;
+  }
+
+  .back {
+    display: block;
+  }
+}

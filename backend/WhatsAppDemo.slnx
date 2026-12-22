@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="WhatsAppDemo.Api/WhatsAppDemo.Api.csproj" />
+  <Project Path="WhatsAppDemo.Tests/WhatsAppDemo.Tests.csproj" />
+</Solution>
