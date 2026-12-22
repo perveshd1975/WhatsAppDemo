@@ -1,0 +1,61 @@
+<header>
+  <button class="back" (click)="back.emit()">Back</button>
+  <div>
+    <h2>{{ displayName(conversation()) }}</h2>
+    @if (conversation().name) {
+      <p class="muted">{{ displayPhone(conversation()) }}</p>
+    }
+  </div>
+</header>
+
+<div #log class="log" role="log" aria-label="Messages" tabindex="0">
+  @for (message of messages(); track message.id) {
+    <article [class.outbound]="!message.inbound" [class.failed]="message.status === 'failed'">
+      <p class="text">{{ message.text }}</p>
+      @if (message.error) {
+        <p class="reason">{{ message.error }}</p>
+      }
+      <p class="meta">
+        {{ message.createdAt | date: 'd MMM, h:mm a' }}
+        @if (!message.inbound) {
+          <span>{{ statusLabels[message.status] }}</span>
+        }
+        @if (message.templateName) {
+          <span>Template: {{ message.templateName }}</span>
+        }
+      </p>
+    </article>
+  }
+</div>
+
+<footer>
+  @if (canReply()) {
+    <form (submit)="reply($event)">
+      <textarea
+        aria-label="Reply"
+        placeholder="Write a reply"
+        rows="2"
+        maxlength="4096"
+        [value]="draft()"
+        (input)="setDraft(conversation().id, $any($event.target).value)"
+        (keydown.enter)="onEnter($event)"
+      ></textarea>
+      <button class="primary" [disabled]="busy() || !draft().trim()">
+        {{ busy() ? 'Sending…' : 'Send' }}
+      </button>
+    </form>
+    @if (failure()?.conversationId === conversation().id) {
+      <p class="error" role="alert">{{ failure()?.text }}</p>
+    }
+    <p class="muted note">
+      You can reply freely until {{ conversation().replyWindowEndsAt | date: 'd MMM, h:mm a' }}.
+    </p>
+  } @else {
+    <p class="muted note">
+      Free replies are open for 24 hours after the customer writes. Until then, send a template.
+    </p>
+    @for (id of [conversation().id]; track id) {
+      <app-template-form [conversationId]="id" (sent)="sent.emit($event)" />
+    }
+  }
+</footer>

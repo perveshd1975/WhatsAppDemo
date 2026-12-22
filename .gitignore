@@ -1,0 +1,18 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# Local data and secrets
+*.db
+*.db-shm
+*.db-wal
+.env
+appsettings.*.local.json
+
+# Angular
+node_modules/
+frontend/dist/
+frontend/.angular/

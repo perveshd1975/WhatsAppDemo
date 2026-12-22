@@ -1,0 +1,59 @@
+<aside [class.covered]="composing() || selectedId() !== null">
+  <header>
+    <h1>Inbox</h1>
+    <button class="primary" (click)="compose()">New message</button>
+  </header>
+
+  @if (error(); as text) {
+    <p class="error" role="alert">{{ text }}</p>
+  }
+
+  <nav aria-label="Conversations">
+    @for (conversation of conversations(); track conversation.id) {
+      <button
+        class="row"
+        [class.unread]="conversation.unreadCount > 0"
+        [attr.aria-current]="conversation.id === selectedId() ? 'true' : null"
+        (click)="open(conversation.id)"
+      >
+        <span class="name">{{ displayName(conversation) }}</span>
+        <time>{{ conversation.lastMessageAt | date: 'd MMM, h:mm a' }}</time>
+        <span class="last"
+          >{{ conversation.lastInbound ? '' : 'You: ' }}{{ conversation.lastText }}</span
+        >
+        @if (conversation.unreadCount > 0) {
+          <span class="count" [attr.aria-label]="conversation.unreadCount + ' unread'">{{
+            conversation.unreadCount
+          }}</span>
+        }
+      </button>
+    } @empty {
+      @if (loaded()) {
+        <p class="empty muted">No conversations yet. Send a template message to start one.</p>
+      }
+    }
+  </nav>
+</aside>
+
+<main [class.covered]="!composing() && selectedId() === null">
+  @if (composing()) {
+    <section class="compose">
+      <button class="back" (click)="back()">Back</button>
+      <h2>New message</h2>
+      <p class="muted">
+        WhatsApp only lets a business start a conversation with an approved template, and only with
+        people who agreed to hear from you.
+      </p>
+      <app-template-form (sent)="sent($event)" />
+    </section>
+  } @else if (selected()) {
+    <app-chat
+      [conversation]="selected()!"
+      [messages]="messages()"
+      (sent)="sent($event)"
+      (back)="back()"
+    />
+  } @else {
+    <p class="placeholder muted">Choose a conversation to read it and reply.</p>
+  }
+</main>
