@@ -41,9 +41,12 @@ dotnet user-secrets set "WhatsApp:WebhookVerifyToken" "..."
 dotnet user-secrets set "App:AccessKey" "..."
 ```
 
+To find the IDs, open your app at [developers.facebook.com/apps](https://developers.facebook.com/apps). Go to **Use cases** (the pencil icon), click **Customize** next to "Connect with customers through WhatsApp", then open **API Setup**. Older apps may show **WhatsApp > API Setup** in the left menu instead.
+
 | Setting | Where it comes from |
 | --- | --- |
-| `PhoneNumberId`, `BusinessAccountId` | Meta app > WhatsApp > API Setup. The first is an ID, not the phone number itself |
+| `PhoneNumberId` | API Setup, "Phone number ID". This is an ID, not the phone number itself |
+| `BusinessAccountId` | API Setup, "Messaging account ID". It used to be called "WhatsApp Business Account ID" |
 | `AccessToken` | Business settings > System users > Generate token, with `whatsapp_business_messaging` and `whatsapp_business_management`. The token on the API Setup page also works for a first try, but it expires quickly |
 | `AppSecret` | Meta app > App settings > Basic |
 | `WebhookVerifyToken` | Any random text you make up. You type it into Meta in step 3 |
@@ -76,7 +79,7 @@ Meta needs a public HTTPS address to deliver replies. While developing, use a tu
 cloudflared tunnel --url http://localhost:5150
 ```
 
-In the Meta app, open WhatsApp > Configuration:
+In the Meta app, open **Configuration**, in the same menu as API Setup (Use cases > Customize):
 
 1. Set the callback URL to `https://<your tunnel address>/webhook` and the verify token to your `WebhookVerifyToken`, then save.
 2. Subscribe to the `messages` field.

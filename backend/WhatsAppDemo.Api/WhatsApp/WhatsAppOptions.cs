@@ -13,10 +13,10 @@ public class WhatsAppOptions
     [Required] public string GraphBaseUrl { get; set; } = "https://graph.facebook.com";
     [Required] public string ApiVersion { get; set; } = "v26.0";
 
-    [Required(ErrorMessage = "WhatsApp:PhoneNumberId is missing (Meta app > WhatsApp > API Setup).")]
+    [Required(ErrorMessage = "WhatsApp:PhoneNumberId is missing (Meta app > Use cases > Customize > API Setup, 'Phone number ID').")]
     public string PhoneNumberId { get; set; } = "";
 
-    [Required(ErrorMessage = "WhatsApp:BusinessAccountId is missing (Meta app > WhatsApp > API Setup).")]
+    [Required(ErrorMessage = "WhatsApp:BusinessAccountId is missing (Meta app > Use cases > Customize > API Setup, 'Messaging account ID').")]
     public string BusinessAccountId { get; set; } = "";
 
     [Required(ErrorMessage = "WhatsApp:AccessToken is missing (a system user token).")]
